@@ -8,13 +8,26 @@ import './App.css';
 const App: React.FC = () => {
   const [treeData, setTreeData] = useState<TreeNodeData[]>(mockInitialData);
 
+  const findNode = useCallback((nodes: TreeNodeData[], nodeId: string): TreeNodeData | null => {
+    for (const node of nodes) {
+      if (node.id === nodeId) {
+        return node;
+      }
+      if (node.children) {
+        const found = findNode(node.children, nodeId);
+        if (found) return found;
+      }
+    }
+    return null;
+  }, []);
+
   const handleNodeToggle = useCallback((nodeId: string) => {
     setTreeData(prevData =>
       updateNode(prevData, nodeId, {
         isExpanded: !findNode(prevData, nodeId)?.isExpanded,
       })
     );
-  }, []);
+  }, [findNode]);
 
   const handleNodeAdd = useCallback((parentId: string, name: string) => {
     const newNode: TreeNodeData = {
@@ -66,19 +79,6 @@ const App: React.FC = () => {
       return [];
     }
   }, []);
-
-  const findNode = (nodes: TreeNodeData[], nodeId: string): TreeNodeData | null => {
-    for (const node of nodes) {
-      if (node.id === nodeId) {
-        return node;
-      }
-      if (node.children) {
-        const found = findNode(node.children, nodeId);
-        if (found) return found;
-      }
-    }
-    return null;
-  };
 
   return (
     <div className="App">

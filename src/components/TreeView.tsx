@@ -1,6 +1,6 @@
 import React from 'react';
 import TreeNode from './TreeNode';
-import { TreeViewProps, TreeNodeData } from '../types/tree';
+import { TreeViewProps } from '../types/tree';
 
 const TreeView: React.FC<TreeViewProps> = ({
   data,

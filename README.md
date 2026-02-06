@@ -1,46 +1,136 @@
-# Getting Started with Create React App
+# Tree View Component
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fully functional, modern Tree View component built with React and TypeScript.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+### Core Functionality
+- ✅ **Expand/Collapse Nodes** - Click arrow icons to toggle node expansion
+- ✅ **Add New Node** - Add child nodes with inline input
+- ✅ **Remove Node** - Delete nodes with custom confirmation dialog
+- ✅ **Edit Node Name** - Double-click or edit icon for inline editing
+- ✅ **Drag & Drop** - Reorder nodes with visual feedback
+- ✅ **Lazy Loading** - Async loading with loading indicators
 
-### `npm start`
+### Modern UI Features
+- 🎨 **Modern Design** - Glassmorphism effects with gradient backgrounds
+- 🎯 **Custom Icons** - Professional SVG icons instead of emoji
+- 🎭 **Smooth Animations** - Cubic-bezier transitions and micro-interactions
+- 📱 **Responsive Design** - Mobile-friendly layout
+- 🎪 **Custom Dialog** - Beautiful confirmation modal instead of browser alerts
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Technical Implementation
+- ⚛️ **React + TypeScript** - Type-safe component development
+- 🏗️ **Component Architecture** - Clean separation of concerns
+- 🔄 **State Management** - Immutable updates with utility functions
+- 🎨 **CSS-in-JS Ready** - Modern styling approach
+- 📦 **Minimal Dependencies** - Only React and TypeScript required
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Quick Start
 
-### `npm test`
+### Installation
+```bash
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Development
+```bash
+npm start
+```
 
-### `npm run build`
+### Production Build
+```bash
+npm run build
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Serve Production Build
+```bash
+npm install -g serve
+serve -s build
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+├── components/
+│   ├── TreeNode.tsx      # Individual tree node component
+│   ├── TreeView.tsx      # Main tree view container
+│   ├── ConfirmDialog.tsx  # Custom confirmation modal
+│   └── Icons.tsx         # SVG icon components
+├── types/
+│   └── tree.ts          # TypeScript interfaces
+├── utils/
+│   ├── treeUtils.ts      # Tree manipulation utilities
+│   └── mockData.ts      # Mock data and lazy loading
+├── App.tsx              # Main application component
+└── App.css              # Modern styling with animations
+```
 
-### `npm run eject`
+## Usage
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```tsx
+import TreeView from './components/TreeView';
+import { TreeNodeData } from './types/tree';
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+const App = () => {
+  const [treeData, setTreeData] = useState<TreeNodeData[]>(initialData);
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+  return (
+    <TreeView
+      data={treeData}
+      onNodeToggle={handleToggle}
+      onNodeAdd={handleAdd}
+      onNodeRemove={handleRemove}
+      onNodeEdit={handleEdit}
+      onNodeDrop={handleDrop}
+      onLoadChildren={handleLoadChildren}
+    />
+  );
+};
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Props
 
-## Learn More
+### TreeViewProps
+- `data: TreeNodeData[]` - Tree data structure
+- `onNodeToggle: (nodeId: string) => void` - Handle expand/collapse
+- `onNodeAdd: (parentId: string, name: string) => void` - Handle node addition
+- `onNodeRemove: (nodeId: string) => void` - Handle node deletion
+- `onNodeEdit: (nodeId: string, newName: string) => void` - Handle node editing
+- `onNodeDrop: (draggedNodeId: string, targetNodeId: string, position: 'before' | 'after' | 'inside') => void` - Handle drag & drop
+- `onLoadChildren: (nodeId: string) => Promise<TreeNodeData[]>` - Handle lazy loading
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### TreeNodeData Interface
+```typescript
+interface TreeNodeData {
+  id: string;
+  name: string;
+  children?: TreeNodeData[];
+  isExpanded?: boolean;
+  hasChildren?: boolean;
+  isLoading?: boolean;
+  level?: number;
+  parentId?: string;
+}
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deployment
+
+The build folder contains a production-ready build that can be deployed to any static hosting service:
+
+- **Netlify**: Drag and drop the `build` folder
+- **Vercel**: Connect your repository and set the build directory to `build`
+- **GitHub Pages**: Use `gh-pages` branch deployment
+- **AWS S3**: Upload the `build` folder contents
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## License
+
+MIT License - feel free to use this component in your projects!

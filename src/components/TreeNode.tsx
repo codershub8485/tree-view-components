@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { TreeNodeProps, TreeNodeData } from '../types/tree';
+import { TreeNodeProps} from '../types/tree';
 import { ChevronRight, ChevronDown, Plus, Edit, Trash, Loading, Folder, File } from './Icons';
 import ConfirmDialog from './ConfirmDialog';
 
